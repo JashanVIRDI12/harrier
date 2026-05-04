@@ -2,28 +2,24 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { gsap } from "gsap";
-import { useGSAP } from "@gsap/react";
-import { Menu, X } from "lucide-react";
 import Image from "next/image";
-
-gsap.registerPlugin(useGSAP);
+import { Menu, X, ArrowUpRight } from "lucide-react";
 
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
   { label: "Safety", href: "/safety" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
-  const navRef = useRef<HTMLElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 40);
+    const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -32,61 +28,64 @@ export default function Navbar() {
     document.body.style.overflow = isOpen ? "hidden" : "";
   }, [isOpen]);
 
-  useGSAP(() => {
-    gsap.fromTo(".nav-item", { y: -20, opacity: 0 }, {
-      y: 0, opacity: 1, stagger: 0.05, duration: 0.6, ease: "power3.out", delay: 0.2
-    });
-  }, { scope: navRef });
-
   return (
     <>
-      <nav ref={navRef} className={`navbar navbar-dark-glass ${scrolled ? 'scrolled' : ''}`}>
-        <div className="container navbar-inner">
-          <Link href="/" className="nav-item nav-logo display" style={{ display: 'flex', alignItems: 'center', height: '100%' }}>
-            <Image 
-              src="/1Artboard 1.png" 
-              alt="Harrier Transport Logo" 
-              width={400} 
-              height={45} 
-              priority
-              loading="eager"
-              style={{ objectFit: 'contain', objectPosition: 'left' }} 
-            />
-          </Link>
+      <nav className={`site-nav ${scrolled ? "scrolled" : ""}`}>
+        {/* Brand */}
+        <Link href="/" className="nav-brand">
+          <Image
+            src="/1Artboard 1.png"
+            alt="Harrier Transport"
+            width={220}
+            height={32}
+            priority
+            style={{ objectFit: "contain", filter: "brightness(0) invert(1)" }}
+          />
+        </Link>
 
-          <ul className="nav-links">
-            {navLinks.map((link) => (
-              <li key={link.href} className="nav-item">
-                <Link href={link.href} className={`mono ${pathname === link.href ? "active" : ""}`}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          <div className="nav-item nav-cta">
-            <Link href="/contact" className="glass-btn" style={{ fontSize: '1rem', padding: '12px 28px', border: '1px solid rgba(107,47,160,0.5)', background: 'rgba(107,47,160,0.1)', color: 'var(--white)', textShadow: '0 0 10px rgba(107,47,160,0.5)', boxShadow: '0 0 20px rgba(107,47,160,0.2)' }}>
-              GET QUOTE
+        {/* Center pill links */}
+        <div className="nav-center">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`nav-link ${pathname === link.href ? "active" : ""}`}
+            >
+              {link.label}
             </Link>
-          </div>
-
-          <button onClick={() => setIsOpen(!isOpen)} className="menu-btn">
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          ))}
         </div>
+
+        {/* CTA */}
+        <Link href="/contact" className="nav-cta-btn">
+          Get Started <ArrowUpRight size={14} />
+        </Link>
+
+        {/* Mobile toggle */}
+        <button className="menu-toggle" onClick={() => setIsOpen(!isOpen)}>
+          {isOpen ? <X size={28} /> : <Menu size={28} />}
+        </button>
       </nav>
 
-      {/* Mobile nav */}
-      <div className={`mobile-menu ${isOpen ? "open" : ""}`}>
+      {/* Mobile overlay */}
+      <div className={`mobile-overlay ${isOpen ? "open" : ""}`}>
         {navLinks.map((link) => (
-          <Link key={link.href} href={link.href} onClick={() => setIsOpen(false)} 
-            className={`mobile-nav-link ${pathname === link.href ? "active" : ""}`}
+          <Link
+            key={link.href}
+            href={link.href}
+            className={pathname === link.href ? "active" : ""}
+            onClick={() => setIsOpen(false)}
           >
             {link.label}
           </Link>
         ))}
-        <Link href="/contact" onClick={() => setIsOpen(false)} className="glass-btn" style={{ marginTop: '32px', textAlign: 'center', display: 'block', border: '1px solid rgba(107,47,160,0.5)', background: 'rgba(107,47,160,0.1)', color: 'var(--white)', textShadow: '0 0 10px rgba(107,47,160,0.5)', boxShadow: '0 0 20px rgba(107,47,160,0.2)' }}>
-          GET QUOTE
+        <Link
+          href="/contact"
+          className="btn-primary"
+          style={{ marginTop: "32px", fontSize: "1.2rem" }}
+          onClick={() => setIsOpen(false)}
+        >
+          Get Started <ArrowUpRight size={18} />
         </Link>
       </div>
     </>

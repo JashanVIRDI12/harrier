@@ -3,200 +3,204 @@ import { useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import "../home-glass.css";
-import Link from "next/link";
+import { ChevronDown, HelpCircle } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const faqs = [
-  {
-    question: "What Kinds of Things Can You Transport?",
-    answer: "As a full-service trucking company, we’re happy to transport just about anything that complies with the law. From perishables to luxury goods, we offer safe and efficient freight transportation that we can tailor to any time constraint and any supplier specifications. If you need shipping and handling, we have you covered no matter what."
-  },
-  {
-    question: "How Do I Get an Estimate for a Shipment?",
-    answer: "If you need a shipment estimate, the first step is to give us a call. We’re happy to speak with you over the phone and go over the information we need to be able to get you an accurate quote. We’ll need to know the product type, dimensions, weight, as well as any additional details."
-  },
-  {
-    question: "What’s the Difference Between Less-Than-Truckload and Full Truckload? Which One Do I Need?",
-    answer: "Less-than-truckload (LTL) shipping is when your freight only needs a portion of the truck space. On the other hand, full truckload (FTL) shipping is when your load fills the truck.\n\nLTL trucking is perfect for small and medium-sized cargo that doesn’t require specialized care, and it is a cost-effective option. Our team recommends FTL trucking for larger shipments or fragile, temperature-sensitive freight."
-  },
-  {
-    question: "How Should I Package My Items?",
-    answer: "Depending on the items, packaging can differ. We recommend using shipping-grade boxes, crates, or containers specific to your industry. For heavier items, we always suggest double boxing just in case. It’s essential to cushion the contents, seal all closures, and label each item with the appropriate information.\n\nMost commonly, freight is either palletized or loose. Smaller items are often palletized, while larger ones remain as is. During the loading process, we’ll establish what’s best for your cargo, and we’ll place everything in the trailer safely and securely."
-  },
-  {
-    question: "What Is Temperature-Controlled Freight Shipping?",
-    answer: "Temperature-controlled freight shipping is specialized transportation in refrigerated and insulated trucks. This way, if you deal in perishable goods or products that are sensitive to heat, you can rest assured knowing that they will remain in their pre-shipped condition."
-  },
-  {
-    question: "Will You Need Specialized Equipment to Deliver My Goods?",
-    answer: "If you require specialized equipment, we can provide it. Our company prides itself on offering a broad range of trucking services to accommodate you best. Contact us to learn more about how we can customize your transportation to your needs."
-  },
-  {
-    question: "How Do I Know What the Transit Time Is?",
-    answer: "Once you’ve set up transportation with us, we can determine transit time depending on the departure, destination, and the trucking service you’ve chosen. Whether it’s expedited or standard shipping, we keep you up to date on the timeline of your delivery."
-  },
-  {
-    question: "Is My Freight Likely to Get Damaged?",
-    answer: "If you’ve adequately packaged your freight and specified the contents to us, the chances of it getting damaged are slim to none. Our team handles your merchandise with the utmost care from pick-up to drop-off."
-  },
-  {
-    question: "What Is a Freight Forwarder?",
-    answer: "A freight forwarder plans and organizes different shipments to get goods and products from the manufacturing facility to many distribution points."
-  }
+  { question: "What Kinds of Things Can You Transport?", answer: "Full-service trucking for all compliant freight. From perishables to luxury goods, we tailor solutions to your specifications and time constraints." },
+  { question: "How Do I Get an Estimate?", answer: "Contact us with product type, dimensions, weight, and special requirements. We'll provide an accurate quote based on your specific needs." },
+  { question: "LTL vs FTL - Which Do I Need?", answer: "LTL (Less-Than-Truckload) is cost-effective for smaller cargo. FTL (Full Truckload) is better for larger or temperature-sensitive shipments." },
+  { question: "How Should I Package Items?", answer: "Use shipping-grade boxes, cushion contents, and seal properly. Most cargo is palletized. We advise based on your load during pickup." },
+  { question: "What is Temperature-Controlled Shipping?", answer: "Specialized refrigerated transport for perishable and heat-sensitive goods, maintaining optimal conditions throughout transit." },
+  { question: "Do You Have Specialized Equipment?", answer: "Yes, we provide customized equipment based on your freight requirements. Contact us to discuss your specific needs." },
+  { question: "How Do I Know Transit Time?", answer: "Transit time depends on departure, destination, and service type. We keep you updated throughout your shipment's journey." },
+  { question: "Will My Freight Get Damaged?", answer: "With proper packaging and clear specifications, damage is extremely rare. We handle all merchandise with utmost care from pickup to delivery." },
+  { question: "What Is a Freight Forwarder?", answer: "A freight forwarder plans and organizes shipments, coordinating movement from manufacturing to multiple distribution points." }
 ];
 
 export default function FAQPage() {
   const container = useRef<HTMLDivElement>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
-  const toggleAccordion = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
-
   useGSAP(() => {
-    // Conceal
-    gsap.set(".hero-title-word", { autoAlpha: 0, y: 100, rotateX: -45 });
-    gsap.set(".hero-desc", { autoAlpha: 0, y: 40 });
-    gsap.set(".hero-badge", { autoAlpha: 0, scale: 0.5 });
-    gsap.set(".hero-line-x", { scaleX: 0 });
-    gsap.set(".gsap-slide-up", { autoAlpha: 0, y: 50 });
+    gsap.set(".hero-text", { y: 60, opacity: 0 });
+    gsap.set(".fade-up", { y: 40, opacity: 0 });
+    gsap.set(".faq-item", { y: 40, opacity: 0 });
 
-    // Hero Animation
-    const tl = gsap.timeline({ delay: 0.1 });
-    
-    tl.to(".hero-line-x", { scaleX: 1, duration: 1.2, ease: "power4.inOut", transformOrigin: "center" })
-      .to(".hero-badge", { autoAlpha: 1, scale: 1, duration: 0.8, ease: "back.out(2)" }, "-=0.8")
-      .to(".hero-title-word", { 
-         autoAlpha: 1, 
-         y: 0, 
-         rotateX: 0, 
-         duration: 1.2, 
-         stagger: 0.1, 
-         ease: "power4.out" 
-      }, "-=0.6")
-      .to(".hero-desc", { autoAlpha: 1, y: 0, duration: 1, ease: "power3.out" }, "-=0.8");
+    gsap.timeline({ delay: 0.2 })
+      .to(".hero-text", { y: 0, opacity: 1, duration: 1, stagger: 0.15, ease: "power4.out" });
 
-    gsap.to(".hero-float", { y: -10, duration: 3, ease: "sine.inOut", yoyo: true, repeat: -1 });
-
-    // FAQ items scroll reveal
-    ScrollTrigger.batch(".gsap-slide-up", {
-      onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.15, ease: "power4.out", overwrite: true }),
-      start: "top 85%", once: true
+    ScrollTrigger.batch(".fade-up", {
+      onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: "power3.out", overwrite: true }),
+      start: "top 85%", once: true,
     });
 
+    ScrollTrigger.batch(".faq-item", {
+      onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: "back.out", overwrite: true }),
+      start: "top 80%", once: true,
+    });
   }, { scope: container });
 
   return (
-    <div ref={container} className="home-glass-wrapper" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div ref={container}>
+      {/* ═══════════════════ HERO ═══════════════════ */}
+      <section style={{
+        position: "relative",
+        background: "#000",
+        overflow: "hidden",
+        padding: "200px 0 100px"
+      }}>
+        <div style={{
+          position: "absolute",
+          inset: 0,
+          background: "radial-gradient(ellipse at 50% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 70%)",
+          zIndex: 1
+        }} />
 
-      {/* Hero Section */}
-      <section style={{ minHeight: '60vh', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '180px 5vw 100px', overflow: 'hidden' }}>
-        
-        <div className="home-ambient-bg" style={{ position: 'absolute', inset: 0, zIndex: -2 }}>
-           <div className="home-blob hero-ambient-blob" style={{ width: '80vw', height: '80vw', background: 'var(--red)', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', opacity: 0.15 }} />
-           <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at center, transparent 0%, #030303 90%)', zIndex: -1 }} />
-        </div>
-
-        <div style={{ width: '100%', maxWidth: '1000px', position: 'relative', zIndex: 10, textAlign: 'center' }}>
-          
-          <div className="hero-line-x" style={{ height: '1px', background: 'linear-gradient(90deg, transparent, rgba(107,47,160,0.5), transparent)', width: '100%', marginBottom: '40px', visibility: 'hidden' }} />
-
-          <div className="glass-badge hero-badge hero-float" style={{ margin: '0 auto 40px', background: 'rgba(0,0,0,0.8)', border: '1px solid rgba(107,47,160,0.3)', boxShadow: '0 0 30px rgba(107,47,160,0.2)', visibility: 'hidden' }}>
-            <div className="glass-badge-dot" /> KNOWLEDGE BASE
-          </div>
-          
-          <h1 className="display" style={{ fontSize: 'clamp(2.5rem, 8vw, 6rem)', lineHeight: '0.9', margin: '0 0 32px 0', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '16px', perspective: '1000px' }}>
-            <span className="text-white hero-title-word" style={{ display: 'inline-block', visibility: 'hidden' }}>FREQUENTLY</span>
-            <span className="text-white hero-title-word" style={{ display: 'inline-block', visibility: 'hidden' }}>ASKED</span>
-            <span className="text-gradient-red hero-title-word" style={{ display: 'inline-block', padding: '0.05em 0', visibility: 'hidden' }}>QUESTIONS.</span>
+        <div className="container" style={{ position: "relative", zIndex: 10, textAlign: "center" }}>
+          <p className="hero-text subheading" style={{ marginBottom: "16px", opacity: 0 }}>COMMON QUESTIONS</p>
+          <h1 className="display hero-text" style={{
+            fontSize: "clamp(3.5rem, 8vw, 7rem)",
+            color: "#FFFFFF",
+            marginBottom: "28px",
+            opacity: 0,
+            lineHeight: 0.9
+          }}>
+            FREQUENTLY ASKED <span style={{ color: "#8B5CF6" }}>QUESTIONS</span>
           </h1>
-          
-          <p className="mono hero-desc" style={{ color: 'rgba(255,255,255,0.75)', fontSize: '1.15rem', margin: '0 auto 30px', lineHeight: 1.8, textTransform: 'none', letterSpacing: 'normal', maxWidth: '800px', visibility: 'hidden' }}>
-            Here are some of the most commonly asked questions by our clients about our trucking and transportation services. Let us clear things up for you!
+          <p className="hero-text" style={{
+            opacity: 0,
+            fontSize: "1.15rem",
+            color: "#B0B0B0",
+            lineHeight: 1.8,
+            maxWidth: "700px",
+            margin: "0 auto"
+          }}>
+            Find answers to common questions about our services, pricing, and logistics solutions.
           </p>
+        </div>
+      </section>
 
-          <div className="hero-desc" style={{ visibility: 'hidden', display: 'flex', justifyContent: 'center', gap: '20px', flexWrap: 'wrap' }}>
-            <a href="tel:9024030112" className="glass-button" style={{ display: 'inline-flex', padding: '16px 32px', background: 'rgba(107,47,160,0.15)', border: '1px solid rgba(107,47,160,0.5)', borderRadius: '100px', color: '#fff', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 'bold', letterSpacing: '1px', textTransform: 'uppercase', transition: 'all 0.3s ease' }}>
-              Call (902) 403-0112
-            </a>
-            <Link href="/contact" className="glass-button" style={{ display: 'inline-flex', padding: '16px 32px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '100px', color: '#fff', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 'bold', letterSpacing: '1px', textTransform: 'uppercase', transition: 'all 0.3s ease' }}>
-              Get A Quote
-            </Link>
+      {/* ═══════════════════ FAQ SECTION ═══════════════════ */}
+      <section style={{ background: "#0A0A0A", padding: "120px 0" }}>
+        <div className="container" style={{ maxWidth: "900px" }}>
+          <div className="fade-up" style={{ opacity: 0, marginBottom: "80px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "16px", marginBottom: "32px" }}>
+              <HelpCircle size={32} color="#8B5CF6" />
+              <h2 className="headline" style={{
+                fontSize: "clamp(2rem, 4vw, 3rem)",
+                color: "#FFFFFF"
+              }}>
+                EVERYTHING YOU NEED TO KNOW
+              </h2>
+            </div>
+            <p style={{
+              fontSize: "1.05rem",
+              color: "#B0B0B0",
+              lineHeight: 1.8
+            }}>
+              Have a question not listed here? Contact our team and we'll be happy to help.
+            </p>
           </div>
 
+          <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+            {faqs.map((faq, i) => (
+              <div
+                key={i}
+                className="faq-item premium-card"
+                style={{
+                  opacity: 0,
+                  transform: "translateY(40px)",
+                  padding: "0",
+                  overflow: "hidden",
+                  cursor: "pointer",
+                  transition: "all 0.3s ease"
+                }}
+                onClick={() => setOpenIndex(openIndex === i ? null : i)}
+              >
+                <div style={{
+                  padding: "28px 36px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: "16px"
+                }}>
+                  <h3 className="headline" style={{
+                    fontSize: "1.1rem",
+                    color: "#FFFFFF",
+                    margin: 0,
+                    flex: 1
+                  }}>
+                    {faq.question}
+                  </h3>
+                  <ChevronDown
+                    size={24}
+                    color="#8B5CF6"
+                    style={{
+                      transition: "transform 0.3s ease, filter 0.3s ease",
+                      transform: openIndex === i ? "rotate(180deg)" : "rotate(0deg)",
+                      flexShrink: 0,
+                      filter: "drop-shadow(0 0 8px rgba(139, 92, 246, 0))"
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.filter = "drop-shadow(0 0 12px rgba(139, 92, 246, 0.6))";
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.filter = "drop-shadow(0 0 8px rgba(139, 92, 246, 0))";
+                    }}
+                  />
+                </div>
+
+                {openIndex === i && (
+                  <div style={{
+                    padding: "0 36px 28px",
+                    borderTop: "1px solid rgba(139, 92, 246, 0.15)",
+                    animation: "fadeInUp 0.3s ease"
+                  }}>
+                    <p style={{
+                      fontSize: "0.95rem",
+                      color: "#B0B0B0",
+                      lineHeight: 1.8,
+                      margin: 0,
+                      marginTop: "16px"
+                    }}>
+                      {faq.answer}
+                    </p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* FAQ Accordion Section */}
-      <section className="container mx-auto" style={{ padding: '40px 5vw 160px', maxWidth: '900px' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          {faqs.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-               <div 
-                 key={idx} 
-                 className="glass-card gsap-slide-up" 
-                 style={{ 
-                   visibility: 'hidden', 
-                   padding: '32px', 
-                   background: isOpen ? 'rgba(0,0,0,0.8)' : 'rgba(10, 10, 10, 0.6)', 
-                   border: isOpen ? '1px solid rgba(107,47,160,0.5)' : '1px solid rgba(255,255,255,0.05)', 
-                   borderRadius: '24px', 
-                   cursor: 'pointer',
-                   transition: 'all 0.3s ease-out'
-                 }}
-                 onClick={() => toggleAccordion(idx)}
-               >
-                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                   <h3 className="display" style={{ fontSize: 'clamp(1.25rem, 3vw, 1.75rem)', color: isOpen ? '#6B2FA0' : '#fff', margin: 0, lineHeight: 1.2, textTransform: 'uppercase', paddingRight: '20px' }}>
-                     {faq.question}
-                   </h3>
-                   <div style={{ 
-                     width: '40px', height: '40px', 
-                     borderRadius: '50%', 
-                     background: isOpen ? 'rgba(107,47,160,0.1)' : 'rgba(255,255,255,0.05)', 
-                     display: 'flex', alignItems: 'center', justifyContent: 'center', 
-                     flexShrink: 0,
-                     transition: 'all 0.3s ease'
-                   }}>
-                     <span style={{ 
-                       color: isOpen ? '#6B2FA0' : '#fff', 
-                       fontSize: '1.5rem', 
-                       lineHeight: 1,
-                       transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)',
-                       transition: 'transform 0.3s ease'
-                     }}>+</span>
-                   </div>
-                 </div>
-                 
-                 <div style={{ 
-                   overflow: 'hidden', 
-                   height: isOpen ? 'auto' : 0, 
-                   opacity: isOpen ? 1 : 0, 
-                   marginTop: isOpen ? '24px' : 0,
-                   transition: 'all 0.3s ease-out' 
-                 }}>
-                   <p className="mono" style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1.05rem', lineHeight: '1.8', textTransform: 'none', letterSpacing: 'normal', whiteSpace: 'pre-line' }}>
-                     {faq.answer}
-                   </p>
-                 </div>
-               </div>
-            )
-          })}
-        </div>
-
-        <div className="gsap-slide-up" style={{ marginTop: '80px', textAlign: 'center', visibility: 'hidden' }}>
-          <p className="mono" style={{ color: 'rgba(255,255,255,0.6)', marginBottom: '24px', fontSize: '1.1rem' }}>
-            If ever you have any other questions for us, a representative is always standing by to be of assistance.
-          </p>
-          <a href="tel:9024030112" className="text-gradient-red display hover-glow" style={{ fontSize: '2rem', textDecoration: 'none', letterSpacing: '2px' }}>
-            (902) 403-0112
-          </a>
+      {/* ═══════════════════ CTA ═══════════════════ */}
+      <section style={{ background: "#101010", padding: "120px 0" }}>
+        <div className="container">
+          <div className="fade-up" style={{
+            opacity: 0,
+            textAlign: "center",
+            maxWidth: "800px",
+            margin: "0 auto"
+          }}>
+            <h2 className="display" style={{
+              fontSize: "clamp(2.5rem, 6vw, 4rem)",
+              color: "#FFFFFF",
+              marginBottom: "24px"
+            }}>
+              STILL HAVE <span style={{ color: "#8B5CF6" }}>QUESTIONS?</span>
+            </h2>
+            <p style={{
+              fontSize: "1.05rem",
+              color: "#B0B0B0",
+              lineHeight: 1.8
+            }}>
+              Our team is here to help. Reach out anytime for personalized support.
+            </p>
+          </div>
         </div>
       </section>
-
     </div>
   );
 }

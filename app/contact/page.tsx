@@ -1,164 +1,345 @@
 "use client";
-import React, { useRef } from "react";
+import { useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowUpRight, Phone, Mail, MapPin } from "lucide-react";
-import "../home-glass.css";
+import { Phone, Mail, MapPin, Send, CheckCircle } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export default function ContactPage() {
   const container = useRef<HTMLDivElement>(null);
+  const [submitted, setSubmitted] = useState(false);
 
   useGSAP(() => {
-    gsap.set(".hero-anim", { autoAlpha: 0, y: 50 });
-    gsap.set(".form-field", { autoAlpha: 0, x: -30 });
-    gsap.set(".contact-info", { autoAlpha: 0, x: 50 });
+    gsap.set(".hero-text", { y: 60, opacity: 0 });
+    gsap.set(".fade-up", { y: 40, opacity: 0 });
+    gsap.set(".contact-card", { y: 50, opacity: 0 });
 
-    gsap.timeline({ delay: 0.1 })
-      .to(".hero-anim", { autoAlpha: 1, y: 0, duration: 1, stagger: 0.1, ease: "power3.out" });
+    gsap.timeline({ delay: 0.2 })
+      .to(".hero-text", { y: 0, opacity: 1, duration: 1, stagger: 0.15, ease: "power4.out" });
 
-    ScrollTrigger.batch(".form-field", {
-      onEnter: (els) => gsap.to(els, { autoAlpha: 1, x: 0, duration: 0.8, stagger: 0.1, ease: "back.out(1.2)" }),
-      start: "top 85%", once: true
+    ScrollTrigger.batch(".fade-up", {
+      onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: "power3.out", overwrite: true }),
+      start: "top 85%", once: true,
     });
-    ScrollTrigger.batch(".contact-info", {
-      onEnter: (els) => gsap.to(els, { autoAlpha: 1, x: 0, duration: 0.8, stagger: 0.1, ease: "back.out(1.2)" }),
-      start: "top 85%", once: true
+
+    ScrollTrigger.batch(".contact-card", {
+      onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 0.8, stagger: 0.12, ease: "back.out", overwrite: true }),
+      start: "top 80%", once: true,
     });
   }, { scope: container });
 
+  const inputBase: React.CSSProperties = {
+    width: "100%",
+    background: "rgba(139, 92, 246, 0.05)",
+    border: "1px solid rgba(139, 92, 246, 0.2)",
+    borderRadius: "8px",
+    padding: "16px 18px",
+    color: "#FFFFFF",
+    outline: "none",
+    fontFamily: "'Poppins', sans-serif",
+    fontSize: "0.95rem",
+    transition: "all 0.3s ease",
+  };
+
   return (
-    <div ref={container} className="home-glass-wrapper" style={{ minHeight: '100vh' }}>
+    <div ref={container}>
 
-      {/* ─── HERO ─── */}
-      <section style={{ minHeight: '50vh', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', padding: '160px 5vw 60px' }}>
-        <div className="home-ambient-bg" style={{ position: 'absolute', inset: 0, zIndex: -2 }}>
-          <div className="home-blob" style={{ background: 'var(--red)', opacity: 0.12, top: '-20vw', right: '-10vw', width: '60vw', height: '60vw', animation: 'none', filter: 'blur(120px)' }} />
-        </div>
+      {/* ═══════════════════ HERO ═══════════════════ */}
+      <section style={{
+        position: "relative",
+        background: "#000",
+        overflow: "hidden",
+        padding: "200px 0 100px"
+      }}>
+        <div style={{
+          position: "absolute",
+          inset: 0,
+          background: "radial-gradient(ellipse at 50% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 70%)",
+          zIndex: 1
+        }} />
 
-        <div style={{ position: 'relative', zIndex: 10, textAlign: 'center', maxWidth: '800px' }}>
-          <div className="glass-badge hero-anim" style={{ marginBottom: '24px', background: 'rgba(0,0,0,0.5)', visibility: 'hidden' }}>
-            <div className="glass-badge-dot" /> GET IN TOUCH
-          </div>
-          <h1 className="display hero-anim" style={{ fontSize: 'clamp(3rem, 7vw, 6rem)', lineHeight: 1, margin: '0 0 20px', visibility: 'hidden' }}>
-            CONTACT <span className="text-gradient-red">HARRIER.</span>
+        <div className="container" style={{ position: "relative", zIndex: 10, textAlign: "center" }}>
+          <p className="hero-text subheading" style={{ marginBottom: "16px", opacity: 0 }}>GET IN TOUCH</p>
+          <h1 className="display hero-text" style={{
+            fontSize: "clamp(3.5rem, 8vw, 7rem)",
+            color: "#FFFFFF",
+            marginBottom: "24px",
+            opacity: 0,
+            lineHeight: 0.9
+          }}>
+            CONTACT <span style={{ color: "#8B5CF6" }}>HARRIER</span>
           </h1>
-          <p className="mono hero-anim" style={{ color: 'rgba(255,255,255,0.6)', fontSize: '1rem', margin: '0 auto', lineHeight: 1.8, textTransform: 'none', letterSpacing: 'normal', maxWidth: '600px', visibility: 'hidden' }}>
-            Reach out to our team for freight quotes, service inquiries, or partnership discussions. We respond within 24 hours.
+          <p className="hero-text" style={{
+            opacity: 0,
+            fontSize: "1.15rem",
+            color: "#B0B0B0",
+            lineHeight: 1.8,
+            maxWidth: "700px",
+            margin: "0 auto"
+          }}>
+            Have questions? Let's talk. Our team is ready to help you with any freight logistics needs.
           </p>
         </div>
       </section>
 
-      {/* ─── FORM + INFO ─── */}
-      <section className="container mx-auto" style={{ padding: '40px 5vw 160px', maxWidth: '1400px' }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '64px', alignItems: 'start' }}>
-
-          {/* LEFT: Form */}
-          <div className="glass-panel" style={{ flex: '1.6 1 600px', padding: '64px', background: 'rgba(10,10,10,0.6)', border: '1px solid rgba(255,255,255,0.07)', position: 'relative', overflow: 'hidden' }}>
-            <div style={{ position: 'relative', zIndex: 10 }}>
-              <h2 className="display form-field" style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)', color: '#fff', marginBottom: '12px', lineHeight: 1, visibility: 'hidden' }}>
-                SEND A <span className="text-gradient-red">MESSAGE.</span>
+      {/* ═══════════════════ CONTACT SECTION ═══════════════════ */}
+      <section style={{ background: "#0A0A0A", padding: "120px 0" }}>
+        <div className="container">
+          <div style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: "80px",
+            alignItems: "flex-start"
+          }}>
+            {/* Contact Form */}
+            <div className="fade-up" style={{ opacity: 0 }}>
+              <h2 className="headline" style={{
+                fontSize: "clamp(2rem, 4vw, 3rem)",
+                color: "#FFFFFF",
+                marginBottom: "40px"
+              }}>
+                SEND US A MESSAGE
               </h2>
-              <p className="form-field" style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.92rem', lineHeight: 1.8, marginBottom: '36px', fontFamily: "'Inter', sans-serif", visibility: 'hidden' }}>
-                A representative will get back to you within 24 hours.
-              </p>
 
-              <form style={{ display: 'flex', flexDirection: 'column', gap: '28px' }} onSubmit={(e) => e.preventDefault()}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '28px' }}>
-                  <div className="form-field" style={{ display: 'flex', flexDirection: 'column', gap: '8px', visibility: 'hidden' }}>
-                    <label className="mono text-red" style={{ fontSize: '0.72rem', fontWeight: 'bold', letterSpacing: '1px' }}>FIRST NAME</label>
-                    <input type="text" required className="glass-input" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', padding: '14px 16px', color: '#fff', outline: 'none', fontFamily: 'inherit', borderRadius: '8px' }} />
-                  </div>
-                  <div className="form-field" style={{ display: 'flex', flexDirection: 'column', gap: '8px', visibility: 'hidden' }}>
-                    <label className="mono text-red" style={{ fontSize: '0.72rem', fontWeight: 'bold', letterSpacing: '1px' }}>LAST NAME</label>
-                    <input type="text" required className="glass-input" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', padding: '14px 16px', color: '#fff', outline: 'none', fontFamily: 'inherit', borderRadius: '8px' }} />
-                  </div>
+              <form onSubmit={(e) => {
+                e.preventDefault();
+                setSubmitted(true);
+                setTimeout(() => setSubmitted(false), 3000);
+              }} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px" }}>
+                  <input
+                    type="text"
+                    placeholder="First Name"
+                    style={inputBase}
+                    onFocus={(e) => {
+                      e.currentTarget.style.borderColor = "rgba(139, 92, 246, 0.5)";
+                      e.currentTarget.style.background = "rgba(139, 92, 246, 0.08)";
+                    }}
+                    onBlur={(e) => {
+                      e.currentTarget.style.borderColor = "rgba(139, 92, 246, 0.2)";
+                      e.currentTarget.style.background = "rgba(139, 92, 246, 0.05)";
+                    }}
+                  />
+                  <input
+                    type="text"
+                    placeholder="Last Name"
+                    style={inputBase}
+                    onFocus={(e) => {
+                      e.currentTarget.style.borderColor = "rgba(139, 92, 246, 0.5)";
+                      e.currentTarget.style.background = "rgba(139, 92, 246, 0.08)";
+                    }}
+                    onBlur={(e) => {
+                      e.currentTarget.style.borderColor = "rgba(139, 92, 246, 0.2)";
+                      e.currentTarget.style.background = "rgba(139, 92, 246, 0.05)";
+                    }}
+                  />
                 </div>
+                <input
+                  type="email"
+                  placeholder="Email Address"
+                  style={inputBase}
+                  onFocus={(e) => {
+                    e.currentTarget.style.borderColor = "rgba(139, 92, 246, 0.5)";
+                    e.currentTarget.style.background = "rgba(139, 92, 246, 0.08)";
+                  }}
+                  onBlur={(e) => {
+                    e.currentTarget.style.borderColor = "rgba(139, 92, 246, 0.2)";
+                    e.currentTarget.style.background = "rgba(139, 92, 246, 0.05)";
+                  }}
+                />
+                <input
+                  type="tel"
+                  placeholder="Phone Number"
+                  style={inputBase}
+                  onFocus={(e) => {
+                    e.currentTarget.style.borderColor = "rgba(139, 92, 246, 0.5)";
+                    e.currentTarget.style.background = "rgba(139, 92, 246, 0.08)";
+                  }}
+                  onBlur={(e) => {
+                    e.currentTarget.style.borderColor = "rgba(139, 92, 246, 0.2)";
+                    e.currentTarget.style.background = "rgba(139, 92, 246, 0.05)";
+                  }}
+                />
+                <textarea
+                  placeholder="Your Message"
+                  rows={6}
+                  style={{
+                    ...inputBase,
+                    resize: "none",
+                    minHeight: "160px"
+                  }}
+                  onFocus={(e) => {
+                    e.currentTarget.style.borderColor = "rgba(139, 92, 246, 0.5)";
+                    e.currentTarget.style.background = "rgba(139, 92, 246, 0.08)";
+                  }}
+                  onBlur={(e) => {
+                    e.currentTarget.style.borderColor = "rgba(139, 92, 246, 0.2)";
+                    e.currentTarget.style.background = "rgba(139, 92, 246, 0.05)";
+                  }}
+                />
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '28px' }}>
-                  <div className="form-field" style={{ display: 'flex', flexDirection: 'column', gap: '8px', visibility: 'hidden' }}>
-                    <label className="mono text-red" style={{ fontSize: '0.72rem', fontWeight: 'bold', letterSpacing: '1px' }}>EMAIL</label>
-                    <input type="email" required className="glass-input" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', padding: '14px 16px', color: '#fff', outline: 'none', fontFamily: 'inherit', borderRadius: '8px' }} />
-                  </div>
-                  <div className="form-field" style={{ display: 'flex', flexDirection: 'column', gap: '8px', visibility: 'hidden' }}>
-                    <label className="mono text-red" style={{ fontSize: '0.72rem', fontWeight: 'bold', letterSpacing: '1px' }}>PHONE</label>
-                    <input type="tel" required className="glass-input" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', padding: '14px 16px', color: '#fff', outline: 'none', fontFamily: 'inherit', borderRadius: '8px' }} />
-                  </div>
-                </div>
-
-                <div className="form-field" style={{ display: 'flex', flexDirection: 'column', gap: '8px', visibility: 'hidden' }}>
-                  <label className="mono text-red" style={{ fontSize: '0.72rem', fontWeight: 'bold', letterSpacing: '1px' }}>SERVICE REQUIRED</label>
-                  <input type="text" placeholder="Dry Van, Refrigerated, Dedicated..." className="glass-input" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', padding: '14px 16px', color: '#fff', outline: 'none', fontFamily: 'inherit', borderRadius: '8px' }} />
-                </div>
-
-                <div className="form-field" style={{ display: 'flex', flexDirection: 'column', gap: '8px', visibility: 'hidden' }}>
-                  <label className="mono text-red" style={{ fontSize: '0.72rem', fontWeight: 'bold', letterSpacing: '1px' }}>MESSAGE</label>
-                  <textarea rows={4} required placeholder="Describe your shipment details..." className="glass-input" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', padding: '14px 16px', color: '#fff', outline: 'none', fontFamily: 'inherit', borderRadius: '8px', resize: 'vertical' }} />
-                </div>
-
-                <button type="submit" className="glass-btn form-field" style={{ alignSelf: 'flex-start', marginTop: '8px', visibility: 'hidden' }}>
-                  SEND MESSAGE <ArrowUpRight size={18} />
+                <button
+                  type="submit"
+                  className="btn-primary"
+                  style={{
+                    marginTop: "10px",
+                    width: "100%",
+                    justifyContent: "center"
+                  }}
+                >
+                  SEND MESSAGE <Send size={20} />
                 </button>
+
+                {submitted && (
+                  <div style={{
+                    padding: "16px",
+                    background: "rgba(76, 175, 80, 0.1)",
+                    border: "1px solid rgba(76, 175, 80, 0.3)",
+                    borderRadius: "8px",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "12px",
+                    color: "#4CAF50"
+                  }}>
+                    <CheckCircle size={20} />
+                    <span>Message sent successfully!</span>
+                  </div>
+                )}
               </form>
             </div>
-          </div>
 
-          {/* RIGHT: Contact Info */}
-          <div style={{ flex: '1 1 320px', padding: '20px 0' }}>
-            <div className="glass-badge contact-info" style={{ marginBottom: '40px', visibility: 'hidden' }}>
-              <div className="glass-badge-dot" /> CONTACT INFO
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {[
-                { icon: <Phone size={20} color="var(--red)" />, label: 'DISPATCH', title: '902-403-0112', sub: 'dispatch@harriertransport.com', accent: true },
-                { icon: <Mail size={20} color="rgba(200,160,240,0.8)" />, label: 'SAFETY & MAINTENANCE', title: 'EXT: 102', sub: 'safety@harriertransport.com', accent: false },
-                { icon: <Mail size={20} color="rgba(200,160,240,0.8)" />, label: 'GENERAL INQUIRIES', title: 'EXT: 103', sub: 'info@harriertransport.com', accent: false },
-                { icon: <Mail size={20} color="rgba(200,160,240,0.8)" />, label: 'ACCOUNTING', title: 'EXT: 104', sub: 'accounting@harriertransport.com', accent: false },
-              ].map((item, i) => (
-                <div key={i} className="contact-info" style={{
-                  visibility: 'hidden',
-                  display: 'flex', gap: '16px', alignItems: 'flex-start',
-                  padding: '20px 24px', borderRadius: '14px',
-                  background: item.accent ? 'rgba(107,47,160,0.08)' : 'rgba(255,255,255,0.02)',
-                  border: `1px solid ${item.accent ? 'rgba(107,47,160,0.2)' : 'rgba(255,255,255,0.05)'}`,
-                  transition: 'transform 0.25s ease',
-                }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.transform = 'translateY(-2px)'; }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.transform = 'translateY(0)'; }}
-                >
-                  <div style={{ width: 42, height: 42, borderRadius: '10px', flexShrink: 0, background: item.accent ? 'rgba(107,47,160,0.15)' : 'rgba(255,255,255,0.04)', border: `1px solid ${item.accent ? 'rgba(107,47,160,0.3)' : 'rgba(255,255,255,0.07)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    {item.icon}
-                  </div>
-                  <div>
-                    <p className="mono" style={{ fontSize: '0.65rem', letterSpacing: '2px', color: 'var(--red)', marginBottom: '4px', fontWeight: 700 }}>{item.label}</p>
-                    <p className="display" style={{ fontSize: item.accent ? '1.8rem' : '1.4rem', color: '#fff', lineHeight: 1, marginBottom: '4px' }}>{item.title}</p>
-                    <p className="mono" style={{ color: 'rgba(255,255,255,0.35)', fontSize: '0.78rem', textTransform: 'none', letterSpacing: 'normal' }}>{item.sub}</p>
-                  </div>
-                </div>
-              ))}
-
-              {/* Terminals */}
-              <div className="contact-info" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginTop: '8px', visibility: 'hidden' }}>
-                {[
-                  { city: 'TORONTO', address: '365 Healey Road, Unit 19\nBolton, ON L7E 5C1' },
-                  { city: 'TRURO', address: '415 Willow Street\nTruro, NS B2N 6T2' },
-                ].map(t => (
-                  <div key={t.city} style={{ padding: '20px', borderRadius: '14px', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
-                      <MapPin size={14} color="var(--red)" />
-                      <span className="mono" style={{ fontSize: '0.65rem', letterSpacing: '2px', color: 'var(--red)', fontWeight: 700 }}>{t.city}</span>
-                    </div>
-                    <p className="mono" style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem', textTransform: 'none', letterSpacing: 'normal', lineHeight: 1.7, whiteSpace: 'pre-line' }}>{t.address}</p>
-                  </div>
-                ))}
+            {/* Contact Info */}
+            <div style={{ display: "flex", flexDirection: "column", gap: "32px" }}>
+              <div className="fade-up" style={{ opacity: 0 }}>
+                <h3 className="headline" style={{
+                  fontSize: "1.3rem",
+                  color: "#FFFFFF",
+                  marginBottom: "24px"
+                }}>
+                  REACH OUT
+                </h3>
+                <p style={{
+                  fontSize: "1rem",
+                  color: "#B0B0B0",
+                  lineHeight: 1.8
+                }}>
+                  Have questions about our services? Our team is ready to help you with any logistics needs.
+                </p>
               </div>
+
+              {[
+                {
+                  icon: Phone,
+                  label: "PHONE",
+                  value: "+1 (555) 123-4567",
+                  href: "tel:+15551234567"
+                },
+                {
+                  icon: Mail,
+                  label: "EMAIL",
+                  value: "info@harriertransport.com",
+                  href: "mailto:info@harriertransport.com"
+                },
+                {
+                  icon: MapPin,
+                  label: "LOCATION",
+                  value: "Toronto, Canada",
+                  href: "#"
+                }
+              ].map((contact, i) => {
+                const Icon = contact.icon;
+                return (
+                  <a
+                    key={i}
+                    href={contact.href}
+                    className="contact-card premium-card"
+                    style={{
+                      opacity: 0,
+                      transform: "translateY(50px)",
+                      padding: "32px",
+                      display: "flex",
+                      alignItems: "flex-start",
+                      gap: "20px",
+                      textDecoration: "none",
+                      cursor: "pointer"
+                    }}
+                  >
+                    <div style={{
+                      width: 56,
+                      height: 56,
+                      background: "linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(139, 92, 246, 0.05) 100%)",
+                      borderRadius: "12px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      flexShrink: 0,
+                      border: "1px solid rgba(139, 92, 246, 0.2)",
+                      transition: "all 0.3s ease"
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.boxShadow = "0 0 25px rgba(139, 92, 246, 0.5)";
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.boxShadow = "";
+                    }}>
+                      <Icon size={28} color="#8B5CF6" />
+                    </div>
+                    <div>
+                      <p style={{
+                        fontSize: "0.75rem",
+                        fontWeight: 700,
+                        color: "#8B5CF6",
+                        marginBottom: "8px",
+                        letterSpacing: "0.1em",
+                        textTransform: "uppercase"
+                      }}>
+                        {contact.label}
+                      </p>
+                      <p style={{
+                        fontSize: "1.1rem",
+                        color: "#FFFFFF",
+                        fontWeight: 600
+                      }}>
+                        {contact.value}
+                      </p>
+                    </div>
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
+
+      {/* ═══════════════════ CTA ═══════════════════ */}
+      <section style={{ background: "#101010", padding: "120px 0" }}>
+        <div className="container">
+          <div className="fade-up" style={{
+            opacity: 0,
+            textAlign: "center",
+            maxWidth: "800px",
+            margin: "0 auto"
+          }}>
+            <h2 className="display" style={{
+              fontSize: "clamp(2.5rem, 6vw, 4rem)",
+              color: "#FFFFFF",
+              marginBottom: "24px"
+            }}>
+              RESPONSE WITHIN <span style={{ color: "#8B5CF6" }}>24 HOURS</span>
+            </h2>
+            <p style={{
+              fontSize: "1.05rem",
+              color: "#B0B0B0",
+              lineHeight: 1.8
+            }}>
+              We take every inquiry seriously. Our team will respond to you promptly with the information you need.
+            </p>
+          </div>
+        </div>
+      </section>
+
     </div>
   );
 }

@@ -1,179 +1,255 @@
 "use client";
 import { useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import Link from "next/link";
-import Image from "next/image";
-import "../home-glass.css";
+import { ArrowUpRight, ShieldCheck, Camera, Cpu, Wrench, Eye, AlertTriangle } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const pillars = [
+  { icon: ShieldCheck, title: "Pre-Trip Inspections", desc: "Every vehicle undergoes thorough documented inspection before departure. DOT-compliant and beyond." },
+  { icon: Camera, title: "Dual Dash Cams", desc: "AI-powered dual-facing cameras monitor driver behavior and flag distraction events in real time." },
+  { icon: Cpu, title: "AI-Assisted Compliance", desc: "Technology identifies distracted driving patterns, enabling proactive coaching and behavior correction." },
+  { icon: Eye, title: "Fleet Telematics", desc: "Live GPS and performance data streams keep dispatchers informed and routes optimized at all times." },
+  { icon: Wrench, title: "Preventive Maintenance", desc: "Rigorous scheduled maintenance on brakes, oil, tires, and critical systems to eliminate on-road failures." },
+  { icon: AlertTriangle, title: "Emergency Protocols", desc: "Clear incident response plans ensure immediate action for any roadside emergency or breakdown." },
+];
 
 export default function SafetyPage() {
   const container = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    // Hero concealment
-    gsap.set(".hero-title-word", { autoAlpha: 0, y: 100, rotateX: -45 });
-    gsap.set(".hero-desc", { autoAlpha: 0, y: 40 });
-    gsap.set(".hero-badge", { autoAlpha: 0, scale: 0.5 });
-    gsap.set(".hero-line-x", { scaleX: 0 });
+    gsap.set(".hero-text", { y: 60, opacity: 0 });
+    gsap.set(".fade-up", { y: 40, opacity: 0 });
+    gsap.set(".safety-card", { y: 50, opacity: 0 });
 
-    gsap.set(".gsap-slide-left", { autoAlpha: 0, x: -100 });
-    gsap.set(".gsap-slide-right", { autoAlpha: 0, x: 100 });
+    gsap.timeline({ delay: 0.2 })
+      .to(".hero-text", { y: 0, opacity: 1, duration: 1, stagger: 0.15, ease: "power4.out" });
 
-    // Hero Animation
-    const tl = gsap.timeline({ delay: 0.1 });
-    
-    tl.to(".hero-line-x", { scaleX: 1, duration: 1.2, ease: "power4.inOut", transformOrigin: "center" })
-      .to(".hero-badge", { autoAlpha: 1, scale: 1, duration: 0.8, ease: "back.out(2)" }, "-=0.8")
-      .to(".hero-title-word", { 
-         autoAlpha: 1, 
-         y: 0, 
-         rotateX: 0, 
-         duration: 1.2, 
-         stagger: 0.1, 
-         ease: "power4.out" 
-      }, "-=0.6")
-      .to(".hero-desc", { autoAlpha: 1, y: 0, duration: 1, ease: "power3.out" }, "-=0.8");
-
-    gsap.to(".hero-float", { y: -10, duration: 3, ease: "sine.inOut", yoyo: true, repeat: -1 });
-
-
-    ScrollTrigger.batch(".gsap-slide-left", {
-      onEnter: (els) => gsap.to(els, { autoAlpha: 1, x: 0, duration: 1.2, stagger: 0.15, ease: "power4.out", overwrite: true }),
-      start: "top 80%", once: true
-    });
-    ScrollTrigger.batch(".gsap-slide-right", {
-      onEnter: (els) => gsap.to(els, { autoAlpha: 1, x: 0, duration: 1.2, stagger: 0.15, ease: "power4.out", overwrite: true }),
-      start: "top 80%", once: true
+    ScrollTrigger.batch(".fade-up", {
+      onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: "power3.out", overwrite: true }),
+      start: "top 85%", once: true,
     });
 
-    // Extreme Parallax layers for visuals
-    gsap.utils.toArray('.heavy-parallax').forEach((el: any) => {
-      gsap.to(el, { y: -100, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: 1 } });
+    ScrollTrigger.batch(".safety-card", {
+      onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: "back.out", overwrite: true }),
+      start: "top 80%", once: true,
     });
-    gsap.utils.toArray('.reverse-parallax').forEach((el: any) => {
-      gsap.to(el, { y: 150, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: 1 } });
-    });
-
   }, { scope: container });
 
   return (
-    <div ref={container} className="home-glass-wrapper" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div ref={container}>
 
-      {/* Hero Section */}
-      <section style={{ minHeight: '80vh', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '180px 5vw 100px', overflow: 'hidden' }}>
-        
-        {/* Cinematic Background */}
-        <div className="home-ambient-bg" style={{ position: 'absolute', inset: 0, zIndex: -2 }}>
-           <video src="/vid2.mp4" autoPlay loop muted playsInline style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.2, filter: 'grayscale(100%)' }} />
-           <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at center, rgba(3,3,3,0.3) 0%, #030303 90%)', zIndex: -1 }} />
+      {/* ═══════════════════ HERO ═══════════════════ */}
+      <section style={{
+        position: "relative",
+        minHeight: "80vh",
+        background: "#000",
+        display: "flex",
+        alignItems: "center",
+        overflow: "hidden"
+      }}>
+        <div style={{ position: "absolute", inset: 0, zIndex: 1 }}>
+          <Image src="/truck1_v2.png" alt="Safety" fill style={{ objectFit: "cover", opacity: 0.3 }} priority />
+          <div style={{
+            position: "absolute",
+            inset: 0,
+            background: "linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.5) 50%, rgba(10,10,10,0.9) 100%)"
+          }} />
         </div>
 
-        <div style={{ width: '100%', maxWidth: '1000px', position: 'relative', zIndex: 10, textAlign: 'center' }}>
-          
-          <div className="hero-line-x" style={{ height: '1px', background: 'linear-gradient(90deg, transparent, rgba(107,47,160,0.5), transparent)', width: '100%', marginBottom: '40px', visibility: 'hidden' }} />
-
-          <div className="glass-badge hero-badge hero-float" style={{ margin: '0 auto 40px', background: 'rgba(0,0,0,0.8)', border: '1px solid rgba(107,47,160,0.3)', boxShadow: '0 0 30px rgba(107,47,160,0.2)', visibility: 'hidden' }}>
-            <div className="glass-badge-dot" /> CORE VALUES
-          </div>
-          
-          <h1 className="display" style={{ fontSize: 'clamp(3rem, 8vw, 7rem)', lineHeight: '0.9', margin: '0 0 32px 0', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '16px', perspective: '1000px' }}>
-            <span className="text-white hero-title-word" style={{ display: 'inline-block', visibility: 'hidden' }}>SAFETY</span>
-            <span className="text-white hero-title-word" style={{ display: 'inline-block', visibility: 'hidden' }}>COMES</span>
-            <span className="text-gradient-red hero-title-word" style={{ display: 'inline-block', padding: '0.05em 0', visibility: 'hidden' }}>FIRST.</span>
+        <div className="container" style={{ position: "relative", zIndex: 10, paddingTop: "120px", paddingBottom: "100px" }}>
+          <p className="hero-text subheading" style={{ marginBottom: "16px", opacity: 0 }}>SAFETY FIRST</p>
+          <h1 className="display hero-text" style={{
+            fontSize: "clamp(3.5rem, 8vw, 7rem)",
+            color: "#FFFFFF",
+            marginBottom: "28px",
+            opacity: 0,
+            lineHeight: 0.9
+          }}>
+            SAFETY COMES <span style={{ color: "#8B5CF6" }}>FIRST</span>
           </h1>
-          
-          <p className="mono hero-desc" style={{ color: 'rgba(255,255,255,0.75)', fontSize: '1.15rem', margin: '0 auto 40px', lineHeight: 1.8, textTransform: 'none', letterSpacing: 'normal', maxWidth: '800px', visibility: 'hidden' }}>
-            Safety is our unwavering commitment to our drivers, our families, our customers, and the public. Every Harrier teammate understands the importance of embracing and living that value.
+          <p className="hero-text" style={{
+            opacity: 0,
+            fontSize: "1.15rem",
+            color: "#B0B0B0",
+            lineHeight: 1.8,
+            maxWidth: "700px",
+            marginBottom: "40px"
+          }}>
+            Safety is our unwavering commitment to our drivers, families, customers, and the public. Every Harrier teammate understands the importance of embracing and living that value.
           </p>
-
-          <div className="hero-desc" style={{ visibility: 'hidden', display: 'flex', justifyContent: 'center', gap: '20px', flexWrap: 'wrap' }}>
-            <Link href="/contact" className="glass-button" style={{ display: 'inline-flex', padding: '16px 32px', background: 'rgba(107,47,160,0.15)', border: '1px solid rgba(107,47,160,0.5)', borderRadius: '100px', color: '#fff', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 'bold', letterSpacing: '1px', textTransform: 'uppercase', transition: 'all 0.3s ease' }}>
-              Get A Quote
-            </Link>
+          <div className="hero-text" style={{ display: "flex", gap: "16px", opacity: 0 }}>
+            <Link href="/contact" className="btn-primary">Get a Quote <ArrowUpRight size={20} /></Link>
+            <Link href="/services" className="btn-dark">Our Services</Link>
           </div>
-
         </div>
       </section>
 
-      {/* Block 1: Guiding Principle */}
-      <section className="container mx-auto" style={{ padding: '80px 5vw 80px', overflow: 'hidden' }}>
-         <div className="editorial-grid">
-            <div className="gsap-slide-left hero-float editorial-text-even" style={{ zIndex: 10, visibility: 'hidden' }}>
-               <div className="glass-panel" style={{ padding: '60px', background: 'rgba(10, 10, 10, 0.85)', backdropFilter: 'blur(40px)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '24px', boxShadow: '0 40px 80px rgba(0,0,0,0.8)' }}>
-                 <h2 className="display" style={{ fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', color: '#fff', marginBottom: '32px', lineHeight: 0.9, textTransform: 'uppercase' }}>
-                   GUIDING <span className="text-gradient-red" style={{ padding: '0.05em 0' }}>PRINCIPLE</span>
-                 </h2>
-                 <p className="mono" style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1.05rem', lineHeight: '1.8', textTransform: 'none', letterSpacing: 'normal', marginBottom: '24px' }}>
-                   Safety is the guiding principle in our daily work and our long-term planning. We continuously implement and improve processes that support our safety values. 
-                 </p>
-                 <p className="mono" style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1.05rem', lineHeight: '1.8', textTransform: 'none', letterSpacing: 'normal' }}>
-                   Our team has exceptional driving and performance histories and dedicate themselves to working with our drivers to help ensure they are safe and successful. Thorough vehicle inspections ensure all trucks are safe before drivers start driving. While DOT inspections are required, we use tools that ensure all inspections are thorough and accurately documented.
-                 </p>
-               </div>
-            </div>
-            
-            <div className="gsap-slide-right heavy-parallax editorial-img-even" style={{ zIndex: 5, visibility: 'hidden' }}>
-              <div className="glass-card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '600px', position: 'relative', overflow: 'hidden', border: '1px solid rgba(107,47,160,0.1)', borderRadius: '32px' }}>
-                 <Image src="/img1.jpg" alt="Thorough trucking inspections" fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: 'cover' }} className="reverse-parallax" />
-                 <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, #030303 0%, transparent 100%)', opacity: 0.5 }} />
-              </div>
-            </div>
-         </div>
+      {/* ═══════════════════ 6 PILLARS ═══════════════════ */}
+      <section style={{ background: "#0A0A0A", padding: "120px 0" }}>
+        <div className="container">
+          <div className="fade-up" style={{ opacity: 0, textAlign: "center", marginBottom: "80px" }}>
+            <p className="subheading" style={{ marginBottom: "16px" }}>HOW WE OPERATE</p>
+            <h2 className="headline" style={{
+              fontSize: "clamp(2.5rem, 5vw, 4rem)",
+              color: "#FFFFFF"
+            }}>
+              6 PILLARS OF <span style={{ color: "#8B5CF6" }}>SAFE TRANSPORT</span>
+            </h2>
+          </div>
+
+          <div style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+            gap: "24px"
+          }}>
+            {pillars.map((p, i) => {
+              const Icon = p.icon;
+              return (
+                <div
+                  key={i}
+                  className="premium-card safety-card"
+                  style={{
+                    opacity: 0,
+                    transform: "translateY(50px)",
+                    padding: "36px"
+                  }}
+                >
+                  <div style={{
+                    width: 56,
+                    height: 56,
+                    borderRadius: "12px",
+                    background: "linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(139, 92, 246, 0.05) 100%)",
+                    border: "1px solid rgba(139, 92, 246, 0.2)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    marginBottom: "24px",
+                    transition: "all 0.3s ease"
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.boxShadow = "0 0 25px rgba(139, 92, 246, 0.5)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.boxShadow = "";
+                  }}>
+                    <Icon size={28} color="#8B5CF6" />
+                  </div>
+                  <h3 className="headline" style={{
+                    fontSize: "1.1rem",
+                    marginBottom: "12px",
+                    color: "#FFFFFF"
+                  }}>
+                    {p.title}
+                  </h3>
+                  <p style={{
+                    fontSize: "0.95rem",
+                    color: "#B0B0B0",
+                    lineHeight: 1.7
+                  }}>
+                    {p.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </section>
 
-      {/* Block 2: AI & Dash Cams (Reversed) */}
-      <section className="container mx-auto" style={{ padding: '80px 5vw 80px', overflow: 'hidden' }}>
-         <div className="editorial-grid" style={{ direction: 'rtl' }}>
-            <div className="gsap-slide-right hero-float editorial-text-even" style={{ zIndex: 10, visibility: 'hidden', direction: 'ltr' }}>
-               <div className="glass-panel" style={{ padding: '60px', background: 'rgba(10, 10, 10, 0.85)', backdropFilter: 'blur(40px)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '24px', boxShadow: '0 40px 80px rgba(0,0,0,0.8)' }}>
-                 <h2 className="display" style={{ fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', color: '#fff', marginBottom: '32px', lineHeight: 0.9, textTransform: 'uppercase' }}>
-                   AI-ASSISTED <span className="text-gradient-red" style={{ padding: '0.05em 0' }}>COMPLIANCE</span>
-                 </h2>
-                 <p className="mono" style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1.05rem', lineHeight: '1.8', textTransform: 'none', letterSpacing: 'normal', marginBottom: '24px' }}>
-                   The Federal Motor Carrier Safety Administration (FMCSA) identified distracted driving as the number one cause of accidents for truck drivers. Distractions can range from eating lunch to staring at a billboard, but predominately cellphone usage.
-                 </p>
-                 <p className="mono" style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1.05rem', lineHeight: '1.8', textTransform: 'none', letterSpacing: 'normal' }}>
-                   Harrier Transport vehicles are equipped with dual-facing dash cams featuring artificial intelligence. These cameras identify distractions like gazing down at a smartphone, allowing us to coach drivers, correct behaviors, and drastically reduce the likelihood of incidents.
-                 </p>
-               </div>
-            </div>
-            
-            <div className="gsap-slide-left heavy-parallax editorial-img-even" style={{ zIndex: 5, visibility: 'hidden', direction: 'ltr' }}>
-              <div className="glass-card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '600px', position: 'relative', overflow: 'hidden', border: '1px solid rgba(107,47,160,0.1)', borderRadius: '32px' }}>
-                 <video src="/vid3.mp4" autoPlay loop muted playsInline style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover' }} className="reverse-parallax" />
-                 <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(270deg, #030303 0%, transparent 100%)', opacity: 0.5 }} />
+      {/* ═══════════════════ EDITORIAL BLOCKS ═══════════════════ */}
+      {[
+        { num: "01", badge: "GUIDING PRINCIPLE", title: "GUIDING", gradient: "PRINCIPLE", text1: "Safety is the guiding principle in our daily work and our long-term planning. We continuously implement and improve processes that support our safety values.", text2: "Our team has exceptional driving and performance histories and dedicate themselves to working with our drivers to help ensure they are safe and successful.", img: "/truck1_v2.png", reverse: false },
+        { num: "02", badge: "TECHNOLOGY", title: "AI-ASSISTED", gradient: "COMPLIANCE", text1: "The FMCSA identified distracted driving as the number one cause of accidents for truck drivers. Distractions — predominately cellphone usage — create dangerous situations that are entirely preventable.", text2: "Harrier Transport vehicles are equipped with dual-facing dash cams featuring artificial intelligence. These cameras identify distractions, allowing us to coach drivers and drastically reduce the likelihood of incidents.", img: "/truck2_v2.png", reverse: true },
+        { num: "03", badge: "TELEMATICS", title: "REAL-TIME", gradient: "TELEMATICS", text1: "With our centralized fleet management platform, we obtain real-time GPS tracking for all our drivers. This is essential for ensuring driver safety, especially during emergency situations.", text2: "Knowing the exact coordinates allows us to quickly reroute loads or dispatch maintenance crews to mitigate downtime. We also enforce rigorous preventative maintenance schedules.", img: "/truck3_v2.png", reverse: false },
+      ].map((block, i) => (
+        <section key={i} style={{ background: i % 2 === 0 ? "#0A0A0A" : "#101010", padding: "120px 0", borderTop: "1px solid rgba(139, 92, 246, 0.1)" }}>
+          <div className="container">
+            <div style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "80px",
+              alignItems: "center",
+              direction: block.reverse ? "rtl" : "ltr"
+            }}>
+              {/* Text */}
+              <div className="fade-up" style={{ opacity: 0, direction: "ltr" }}>
+                <p className="subheading" style={{ marginBottom: "16px", color: "#8B5CF6" }}>{block.num} — {block.badge}</p>
+                <h2 className="headline" style={{
+                  fontSize: "clamp(2rem, 4vw, 3.5rem)",
+                  color: "#FFFFFF",
+                  marginBottom: "28px",
+                  lineHeight: 1.1
+                }}>
+                  {block.title} <span style={{ color: "#8B5CF6" }}>{block.gradient}</span>
+                </h2>
+                <p style={{
+                  color: "#B0B0B0",
+                  fontSize: "1rem",
+                  lineHeight: 1.8,
+                  marginBottom: "16px"
+                }}>
+                  {block.text1}
+                </p>
+                <p style={{
+                  color: "#B0B0B0",
+                  fontSize: "0.95rem",
+                  lineHeight: 1.8
+                }}>
+                  {block.text2}
+                </p>
               </div>
-            </div>
-         </div>
-      </section>
 
-      {/* Block 3: GPS Tracking & Routing */}
-      <section className="container mx-auto" style={{ padding: '80px 5vw 160px', overflow: 'hidden' }}>
-         <div className="editorial-grid">
-            <div className="gsap-slide-left hero-float editorial-text-even" style={{ zIndex: 10, visibility: 'hidden' }}>
-               <div className="glass-panel" style={{ padding: '60px', background: 'rgba(10, 10, 10, 0.85)', backdropFilter: 'blur(40px)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '24px', boxShadow: '0 40px 80px rgba(0,0,0,0.8)' }}>
-                 <h2 className="display" style={{ fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', color: '#fff', marginBottom: '32px', lineHeight: 0.9, textTransform: 'uppercase' }}>
-                   REAL-TIME <span className="text-gradient-red" style={{ padding: '0.05em 0' }}>TELEMATICS</span>
-                 </h2>
-                 <p className="mono" style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1.05rem', lineHeight: '1.8', textTransform: 'none', letterSpacing: 'normal', marginBottom: '24px' }}>
-                   With our centralized fleet management platform, we obtain real-time GPS tracking for all our drivers. This is essential for ensuring driver safety, especially during emergency situations or breakdowns.
-                 </p>
-                 <p className="mono" style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1.05rem', lineHeight: '1.8', textTransform: 'none', letterSpacing: 'normal' }}>
-                   Knowing the exact coordinates allows us to quickly reroute loads or dispatch maintenance crews to mitigate downtime. Additionally, we enforce rigorous preventative maintenance schedules—brakes, oil, and parts—because the safety of our drivers essentially starts with the proactive safety of their vehicles.
-                 </p>
-               </div>
-            </div>
-            
-            <div className="gsap-slide-right heavy-parallax editorial-img-even" style={{ zIndex: 5, visibility: 'hidden' }}>
-              <div className="glass-card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '600px', position: 'relative', overflow: 'hidden', border: '1px solid rgba(107,47,160,0.1)', borderRadius: '32px' }}>
-                 <Image src="/img3.png" alt="Harrier Transport trucks parked" fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: 'cover' }} className="reverse-parallax" />
-                 <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, #030303 0%, transparent 100%)', opacity: 0.5 }} />
+              {/* Image */}
+              <div className="fade-up" style={{
+                opacity: 0,
+                direction: "ltr",
+                borderRadius: "16px",
+                overflow: "hidden",
+                height: "500px",
+                position: "relative",
+                border: "1px solid rgba(139, 92, 246, 0.2)"
+              }}>
+                <Image src={block.img} alt={block.title} fill style={{ objectFit: "cover" }} />
+                <div style={{
+                  position: "absolute",
+                  inset: 0,
+                  background: "linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, transparent 60%)"
+                }} />
               </div>
             </div>
-         </div>
+          </div>
+        </section>
+      ))}
+
+      {/* ═══════════════════ CTA ═══════════════════ */}
+      <section style={{ background: "#101010", padding: "120px 0" }}>
+        <div className="container">
+          <div className="fade-up" style={{
+            opacity: 0,
+            textAlign: "center",
+            maxWidth: "800px",
+            margin: "0 auto"
+          }}>
+            <h2 className="display" style={{
+              fontSize: "clamp(2.5rem, 6vw, 4rem)",
+              color: "#FFFFFF",
+              marginBottom: "24px"
+            }}>
+              SAFETY IS <span style={{ color: "#8B5CF6" }}>NON-NEGOTIABLE</span>
+            </h2>
+            <p style={{
+              fontSize: "1.05rem",
+              color: "#B0B0B0",
+              lineHeight: 1.8
+            }}>
+              Join the Harrier family and experience premium logistics with uncompromising safety standards.
+            </p>
+          </div>
+        </div>
       </section>
 
     </div>
