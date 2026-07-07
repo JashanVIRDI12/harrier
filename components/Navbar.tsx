@@ -28,9 +28,11 @@ export default function Navbar() {
     document.body.style.overflow = isOpen ? "hidden" : "";
   }, [isOpen]);
 
+  const isHome = pathname === "/";
+
   return (
     <>
-      <nav className={`site-nav ${scrolled ? "scrolled" : ""}`}>
+      <nav className={`site-nav ${isHome ? "site-nav--light" : ""} ${scrolled ? "scrolled" : ""}`}>
         {/* Brand */}
         <Link href="/" className="nav-brand">
           <Image
@@ -39,7 +41,7 @@ export default function Navbar() {
             width={220}
             height={32}
             priority
-            style={{ objectFit: "contain", filter: "brightness(0) invert(1)" }}
+            style={{ objectFit: "contain", filter: isHome ? "none" : "brightness(0) invert(1)" }}
           />
         </Link>
 
@@ -68,7 +70,7 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile overlay */}
-      <div className={`mobile-overlay ${isOpen ? "open" : ""}`}>
+      <div className={`mobile-overlay ${isHome ? "mobile-overlay--light" : ""} ${isOpen ? "open" : ""}`}>
         {navLinks.map((link) => (
           <Link
             key={link.href}
