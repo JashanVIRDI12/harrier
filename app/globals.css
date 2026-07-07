@@ -35,6 +35,22 @@ body {
                     radial-gradient(circle at 50% 20%, rgba(139, 92, 246, 0.02) 0%, transparent 40%);
 }
 
+body:has(.home-page) {
+  background: #faf7f4;
+  color: #1c1714;
+  background-image: none;
+}
+
+body:has(.home-page) .site-footer {
+  background: #f3ede8;
+  color: #1c1714;
+  border-top-color: rgba(28, 23, 20, 0.08);
+}
+
+body:has(.home-page) .site-footer::before {
+  background: linear-gradient(90deg, transparent, #c44e28, transparent);
+}
+
 a { text-decoration: none; color: inherit; }
 button { font-family: inherit; cursor: pointer; }
 ul { list-style: none; }
